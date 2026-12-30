@@ -7,11 +7,22 @@
 - **Target camera**: front-entry-cam (192.168.253.21) — user's primary test device
 - **Test file**: `/tmp/melody_loud.aac` — 12s AAC melody (8kHz, mono, 64kbps ADTS, 95 frames)
 
+### Credentials
+
+Never put a camera login in this file or anywhere else in the repo: it is public.
+Logins live in `~/.config/dahua.env` (mode `0600`, outside the repo) as
+`DAHUA_DEVICES`, a JSON list of objects with `name`, `host`, `username` and
+`password`. Read them from there, and do not print them.
+
 ### Recording Method
 
 ```bash
-ffmpeg -rtsp_transport tcp \
-  -i rtsp://admin:Password1@192.168.253.20:554/cam/realmonitor?channel=1&subtype=0 \
+. ~/.config/dahua.env
+url=$(jq -r '.[] | select(.name == "play-cam")
+  | "rtsp://\(.username | @uri):\(.password | @uri)@\(.host):554/cam/realmonitor?channel=1&subtype=0"' \
+  <<<"$DAHUA_DEVICES")
+# Without -loglevel error, ffmpeg prints the URL, login included.
+ffmpeg -loglevel error -rtsp_transport tcp -i "$url" \
   -t 18 -vn -acodec pcm_s16le -ar 16000 -ac 1 /tmp/recording.wav
 ```
 
@@ -75,7 +86,8 @@ User reports minor clicks between notes, likely from MIME boundary parsing overh
 
 ## Implementation
 
-The `async_post_audio` method in `client.py` should:
+The client now lives in the [aiodahua](https://github.com/brianegge/aiodahua) package;
+`custom_components/dahua/client.py` only wraps it. Its `async_post_audio` method should:
 1. Parse ADTS frames from the audio data
 2. Use `httptype=multipart` in the URL
 3. Send each frame as a separate MIME part with `Content-Type: Audio/AAC` and `Content-Length`
