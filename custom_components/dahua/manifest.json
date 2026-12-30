@@ -14,7 +14,7 @@
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/brianegge/dahua/issues",
   "requirements": [
-    "aiodahua==0.6.0"
+    "aiodahua==0.7.0"
   ],
   "version": "0.10.0"
 }
