@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.1](https://github.com/brianegge/dahua/compare/0.10.0...0.10.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* update aiodahua to 0.7.0 ([#66](https://github.com/brianegge/dahua/issues/66)) ([38a068a](https://github.com/brianegge/dahua/commit/38a068ab5d652a701cc9fda50d19d012438e874b))
+
 ## [0.10.0](https://github.com/brianegge/dahua/compare/0.9.83...0.10.0) (2026-04-17)
 
 

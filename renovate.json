@@ -2,5 +2,21 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "forkProcessing": "enabled",
+  "packageRules": [
+    {
+      "description": "manifest.json is what Home Assistant installs, so an aiodahua update has to reach a release: 'fix' makes release-please cut one",
+      "matchPackageNames": ["aiodahua"],
+      "semanticCommits": "enabled",
+      "semanticCommitType": "fix",
+      "semanticCommitScope": "deps",
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "Has to match the version Home Assistant pins, so change it together with homeassistant",
+      "matchPackageNames": ["habluetooth"],
+      "enabled": false
+    }
   ]
 }
