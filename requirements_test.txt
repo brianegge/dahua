@@ -2,3 +2,6 @@ pytest-homeassistant-custom-component==0.13.365
 aiodahua==0.7.0
 pycares>=5.0.0
 PyTurboJPEG>=1.6.0
+# Home Assistant 2026.9.2 pins this. The test plugin patches an attribute that
+# newer releases removed, so every test errors without it.
+habluetooth==6.26.11
